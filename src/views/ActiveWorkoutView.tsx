@@ -308,7 +308,13 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
 
         {/* Circular Timer / Set Counter */}
         <div className="timer-ring-box">
-          <svg width={164} height={164} viewBox="0 0 164 164" style={{ position: 'absolute', inset: 0 }}>
+          <svg
+            className="timer-ring-svg"
+            width={164}
+            height={164}
+            viewBox="0 0 164 164"
+            aria-hidden="true"
+          >
             <g transform="rotate(-90 82 82)">
               <circle
                 cx={82}
@@ -349,7 +355,7 @@ export const ActiveWorkoutView: React.FC<ActiveWorkoutViewProps> = ({
 
         {/* Rest Adjustment Pills */}
         {isResting && (
-          <div style={{ display: 'flex', gap: 8, marginBottom: 10 }}>
+          <div className="rest-adjust-row">
             <button type="button" className="select-chip" onClick={() => adjustRest(-15)}>
               <Minus size={12} style={{ verticalAlign: 'middle', marginRight: 3 }} />
               15s
